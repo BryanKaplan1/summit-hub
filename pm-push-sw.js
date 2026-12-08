@@ -31,8 +31,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(c => new URL(c.url).origin === self.location.origin);
     if (open) {
-      open.postMessage({ pmgo: url.searchParams.get('pmgo'), pmk: url.searchParams.get('pmk'), reply });
-      return open.focus();
+      return open.focus().catch(() => open).then(c => (c || open).postMessage({ pmgo: url.searchParams.get('pmgo'), pmk: url.searchParams.get('pmk'), reply }));
     }
     return self.clients.openWindow(url.href);
   }));
