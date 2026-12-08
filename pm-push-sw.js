@@ -9,6 +9,7 @@ self.addEventListener('push', e => {
   e.waitUntil(self.registration.showNotification(d.title || 'Project Hub', {
     body: d.body || '',
     tag: d.key || undefined,
+    requireInteraction: true,
     data: d,
     icon: new URL('apple-touch-icon.png', self.registration.scope).href,
     actions: [{ action: 'reply', title: 'Reply' }, { action: 'open', title: 'Open' }, { action: 'done', title: 'Done' }]
