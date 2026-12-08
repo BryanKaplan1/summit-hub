@@ -1,0 +1,21 @@
+{
+ "name": "Summit Construction Project Hub",
+ "short_name": "Summit",
+ "start_url": "/summit-hub/",
+ "scope": "/summit-hub/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#2E6B4F",
+ "icons": [
+  {
+   "src": "/summit-hub/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/summit-hub/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
